@@ -141,76 +141,47 @@ footer { padding: 10px 0 48px; color: var(--muted); font-size: 0.85rem; }
 
     <figure>
       <div class="frame">
-        <svg class="dwg" viewBox="0 0 900 470" role="img" aria-label="Block diagram. Power path: a current-limited grid feed through a rectifier, a 24 V lead-acid battery through a GaN half-bridge converter, and a 24 V supercapacitor through a second GaN half-bridge all connect to a 48 V DC bus, which has a 3300 microfarad bus capacitor and feeds an emulated AI rack load and a controllable cooling load. The grid carries the steady load, the battery slow changes below 5 Hz, the supercapacitor fast changes above 5 Hz, and the bus capacitor the first 2 ms of each step. Control chain: the measured bus voltage feeds a 100 Hz PI voltage loop, a 5 Hz low-pass split sends the slow part to the battery current loop (ramp limited to 200 A/s) and the fast part plus state-of-charge recovery to the supercapacitor current loop; both 1 kHz PI current loops set the converters' PWM duty.">
-          <defs>
-            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#1f4e79"/>
-            </marker>
-          </defs>
-          <!-- ===== power path ===== -->
-          <line class="bus" x1="360" y1="52" x2="360" y2="300"/>
-          <text x="318" y="40">48 V DC BUS</text>
-          <!-- row 1: grid -->
-          <rect class="box" x="20" y="60" width="140" height="50" rx="3"/>
-          <text x="34" y="81">Grid feed</text><text class="lbl" x="34" y="99">AC utility</text>
-          <rect class="box" x="190" y="60" width="140" height="50" rx="3"/>
-          <text x="204" y="81">Rectifier</text><text class="lbl" x="204" y="99">current-limited</text>
-          <line class="w" x1="160" y1="85" x2="190" y2="85"/><line class="w" x1="330" y1="85" x2="360" y2="85"/>
-          <!-- row 2: battery -->
-          <rect class="box" x="20" y="150" width="140" height="50" rx="3"/>
-          <text x="34" y="171">Battery</text><text class="lbl" x="34" y="189">24 V lead-acid</text>
-          <rect class="box" x="190" y="150" width="140" height="50" rx="3"/>
-          <text x="204" y="171">Converter</text><text class="lbl" x="204" y="189">GaN half-bridge</text>
-          <line class="w" x1="160" y1="175" x2="190" y2="175"/><line class="w" x1="330" y1="175" x2="360" y2="175"/>
-          <!-- row 3: supercap -->
-          <rect class="box" x="20" y="240" width="140" height="50" rx="3"/>
-          <text x="34" y="261">Supercap</text><text class="lbl" x="34" y="279">24 V</text>
-          <rect class="box" x="190" y="240" width="140" height="50" rx="3"/>
-          <text x="204" y="261">Converter</text><text class="lbl" x="204" y="279">GaN half-bridge</text>
-          <line class="w" x1="160" y1="265" x2="190" y2="265"/><line class="w" x1="330" y1="265" x2="360" y2="265"/>
-          <!-- bus side -->
-          <rect class="box" x="420" y="60" width="170" height="50" rx="3"/>
-          <text x="434" y="81">Bus capacitor</text><text class="lbl" x="434" y="99">3300 µF</text>
-          <rect class="box" x="420" y="150" width="170" height="50" rx="3"/>
-          <text x="434" y="171">AI rack load</text><text class="lbl" x="434" y="189">fast step load</text>
-          <rect class="box" x="420" y="240" width="170" height="50" rx="3"/>
-          <text x="434" y="261">Cooling</text><text class="lbl" x="434" y="279">controllable load</text>
-          <line class="w" x1="360" y1="85" x2="420" y2="85"/><line class="w" x1="360" y1="175" x2="420" y2="175"/><line class="w" x1="360" y1="265" x2="420" y2="265"/>
-          <!-- who handles what -->
-          <rect x="620" y="52" width="260" height="248" rx="3" fill="#f6f7f5" stroke="#d5dbe0"/>
-          <text class="lbl" x="636" y="76" style="letter-spacing:.06em">WHO HANDLES WHAT</text>
-          <text x="636" y="102">Grid feed</text><text class="lbl" x="636" y="118">steady share of the load</text>
-          <text x="636" y="144">Battery</text><text class="lbl" x="636" y="160">slow changes, below 5 Hz</text>
-          <text x="636" y="186">Supercap</text><text class="lbl" x="636" y="202">fast changes, above 5 Hz</text>
-          <text x="636" y="228">Bus capacitor</text><text class="lbl" x="636" y="244">first ~2 ms of each step</text>
-          <text x="636" y="270">Grid dip</text><text class="lbl" x="636" y="286">battery + supercap ride through</text>
-          <!-- signals between power and control -->
-          <path class="sig" d="M360 300 V330"/>
-          <text class="lbl" x="368" y="320">V_bus</text>
-          <path class="sig" d="M250 330 V290" marker-end="url(#arw)"/>
-          <path class="sig" d="M345 330 V190 H330" marker-end="url(#arw)"/>
-          <text class="lbl" x="196" y="320">PWM duty</text>
-          <!-- ===== control chain ===== -->
-          <rect class="ctl" x="20" y="330" width="860" height="128" rx="3"/>
-          <path class="sig" d="M360 330 V361 H120 V370" marker-end="url(#arw)"/>
-          <text x="36" y="353">Controller</text><text class="lbl" x="120" y="353">TI C2000 · firmware in progress</text>
-          <rect class="box" x="40" y="372" width="160" height="66" rx="3"/>
-          <text x="54" y="398">Voltage loop</text><text class="lbl" x="54" y="418">PI · 100 Hz</text>
-          <rect class="box" x="240" y="372" width="150" height="66" rx="3"/>
-          <text x="254" y="398">Split</text><text class="lbl" x="254" y="418">5 Hz low-pass</text>
-          <rect class="box" x="450" y="364" width="250" height="38" rx="3"/>
-          <text x="464" y="381">Battery current loop</text><text class="lbl" x="464" y="396">slow part · ramp ≤ 200 A/s · 1 kHz</text>
-          <rect class="box" x="450" y="410" width="250" height="38" rx="3"/>
-          <text x="464" y="427">Supercap current loop</text><text class="lbl" x="464" y="442">fast part + SOC recovery · 1 kHz</text>
-          <path class="sig" style="stroke-dasharray:none" d="M200 405 H238" marker-end="url(#arw)"/>
-          <path class="sig" style="stroke-dasharray:none" d="M390 405 H420 V383 H448" marker-end="url(#arw)"/>
-          <path class="sig" style="stroke-dasharray:none" d="M420 405 V429 H448" marker-end="url(#arw)"/>
-          <text class="lbl" x="716" y="381">→ battery converter</text>
-          <text class="lbl" x="716" y="427">→ supercap converter</text>
-          <text class="lbl" x="690" y="353">planned: load feedforward</text>
+        <svg class="dwg" viewBox="0 0 860 330" role="img" aria-label="Block diagram: battery and supercapacitor each connect through a bidirectional converter to a 48 V DC bus that feeds an emulated AI load and cooling load; a supervisory controller sets the split between them.">
+          <!-- bus -->
+          <line class="bus" x1="300" y1="70" x2="300" y2="300"/>
+          <text x="282" y="58">48 V DC BUS</text>
+          <!-- battery -->
+          <rect class="box" x="30" y="90" width="110" height="56" rx="3"/>
+          <text x="48" y="114">Battery</text><text class="lbl" x="48" y="132">24 V</text>
+          <rect class="box" x="170" y="90" width="100" height="56" rx="3"/>
+          <text x="182" y="114">Converter</text><text class="lbl" x="182" y="132">half-bridge</text>
+          <line class="w" x1="140" y1="118" x2="170" y2="118"/><line class="w" x1="270" y1="118" x2="300" y2="118"/>
+          <!-- supercap -->
+          <rect class="box" x="30" y="214" width="110" height="56" rx="3"/>
+          <text x="48" y="238">Supercap</text><text class="lbl" x="48" y="256">24 V</text>
+          <rect class="box" x="170" y="214" width="100" height="56" rx="3"/>
+          <text x="182" y="238">Converter</text><text class="lbl" x="182" y="256">half-bridge</text>
+          <line class="w" x1="140" y1="242" x2="170" y2="242"/><line class="w" x1="270" y1="242" x2="300" y2="242"/>
+          <!-- loads -->
+          <rect class="box" x="360" y="90" width="150" height="56" rx="3"/>
+          <text x="374" y="114">AI rack load</text><text class="lbl" x="374" y="132">emulated step load</text>
+          <rect class="box" x="360" y="214" width="150" height="56" rx="3"/>
+          <text x="374" y="238">Cooling</text><text class="lbl" x="374" y="256">controllable load</text>
+          <line class="w" x1="300" y1="118" x2="360" y2="118"/><line class="w" x1="300" y1="242" x2="360" y2="242"/>
+          <!-- controller -->
+          <rect class="ctl" x="590" y="70" width="240" height="230" rx="3"/>
+          <text x="606" y="96">Supervisory controller</text>
+          <text class="lbl" x="606" y="116">(TI C2000, planned)</text>
+          <text class="lbl" x="606" y="150">Outer loop: bus voltage (PI)</text>
+          <text class="lbl" x="606" y="172">Inner loop: current (PI)</text>
+          <text class="lbl" x="606" y="194">Low-pass split:</text>
+          <text class="lbl" x="620" y="212">slow → battery</text>
+          <text class="lbl" x="620" y="230">fast → supercap</text>
+          <text class="lbl" x="606" y="256">SOC recovery (in progress)</text>
+          <text class="lbl" x="606" y="278">Load feedforward (in progress)</text>
+          <!-- signal lines -->
+          <path class="sig" d="M590 140 H560 V40 H220 V90"/>
+          <path class="sig" d="M590 260 H560 V312 H220 V270"/>
+          <text class="lbl" x="400" y="34">current command</text>
+          <text class="lbl" x="400" y="326">current command</text>
         </svg>
       </div>
-      <figcaption>System block diagram: power path on top, control chain below. Control values match the Typhoon HIL model; the parts shown are the planned bench hardware, which is still being built.</figcaption>
+      <figcaption>System block diagram. Battery and supercapacitor ratings are from the current Typhoon HIL model; the physical bench is still being built.</figcaption>
     </figure>
 
     <div class="cols">
@@ -300,22 +271,24 @@ footer { padding: 10px 0 48px; color: var(--muted); font-size: 0.85rem; }
             <!-- utilities -->
             <text x="12" y="18">UTILITY 1</text><text class="lbl" x="20" y="32">4.16 kV</text>
             <text x="338" y="18">UTILITY 2</text><text class="lbl" x="352" y="32">4.16 kV</text>
-            <line class="w" x1="40" y1="38" x2="40" y2="51"></line><line class="w" x1="380" y1="38" x2="380" y2="51"></line>
-            <circle class="w" cx="40" cy="60" r="9"></circle><circle class="w" cx="40" cy="75" r="9"></circle>
-            <circle class="w" cx="380" cy="60" r="9"></circle><circle class="w" cx="380" cy="75" r="9"></circle>
+            <!-- transformers: primary winding, core, secondary winding -->
+            <line class="w" x1="40" y1="38" x2="40" y2="52"></line><path class="w" d="M22 58 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0"></path><line class="w" x1="20" y1="63" x2="60" y2="63"></line><line class="w" x1="20" y1="67" x2="60" y2="67"></line><path class="w" d="M22 72 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0"></path>
+            <line class="w" x1="380" y1="38" x2="380" y2="52"></line><path class="w" d="M362 58 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0"></path><line class="w" x1="360" y1="63" x2="400" y2="63"></line><line class="w" x1="360" y1="67" x2="400" y2="67"></line><path class="w" d="M362 72 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0"></path>
             <text class="lbl" x="4" y="100">480 V</text><text class="lbl" x="384" y="100">480 V</text>
-            <line class="w" x1="40" y1="84" x2="40" y2="215"></line><line class="w" x1="380" y1="84" x2="380" y2="215"></line>
+            <line class="w" x1="40" y1="78" x2="40" y2="215"></line><line class="w" x1="380" y1="78" x2="380" y2="215"></line>
             <!-- generators -->
             <text class="lbl" x="190" y="44">shared</text>
-            <rect class="box" x="62" y="50" width="60" height="36" rx="3"></rect><text x="67" y="72">ROLL-IN</text>
+            <rect class="box" x="66" y="50" width="58" height="36" rx="3"></rect><text x="70" y="72">ROLL-IN</text>
             <rect class="box" x="135" y="50" width="65" height="36" rx="3"></rect><text x="146" y="72">DIESEL</text>
             <rect class="box" x="220" y="50" width="65" height="36" rx="3"></rect><text x="227" y="72">NAT GAS</text>
-            <rect class="box" x="298" y="50" width="60" height="36" rx="3"></rect><text x="303" y="72">ROLL-IN</text>
+            <rect class="box" x="296" y="50" width="58" height="36" rx="3"></rect><text x="300" y="72">ROLL-IN</text>
             <!-- generator runs to ATS A -->
             <line class="w" x1="92" y1="86" x2="92" y2="140"></line>
-            <path class="w" d="M167 86 V100 M122 140 V100 H268 V140"></path>
-            <path class="w" d="M252 86 V120 M152 140 V120 H298 V140"></path>
-            <circle cx="167" cy="100" r="3" fill="#1b2430"></circle><circle cx="252" cy="120" r="3" fill="#1b2430"></circle>
+            <!-- separate run from each shared generator to each ATS -->
+            <path class="w" d="M150 86 V100 H122 V140"></path>
+            <path class="w" d="M185 86 V106 H229 a6 6 0 0 1 12 0 H268 V140"></path>
+            <path class="w" d="M235 86 V122 H152 V140"></path>
+            <path class="w" d="M270 86 V100 H298 V140"></path>
             <line class="w" x1="328" y1="86" x2="328" y2="140"></line>
             <!-- ATSs -->
             <rect class="box" x="70" y="140" width="105" height="40" rx="3"></rect><text x="102" y="158">ATS A</text><text class="lbl" x="94" y="173">3-source</text>

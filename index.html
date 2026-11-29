@@ -141,7 +141,7 @@ footer { padding: 10px 0 48px; color: var(--muted); font-size: 0.85rem; }
 
     <figure>
       <div class="frame">
-        <svg class="dwg" viewBox="0 0 900 470" role="img" aria-label="Block diagram. Power path: a current-limited grid feed through a rectifier, a 24 V lead-acid battery through a GaN half-bridge converter, and a 24 V supercapacitor through a second GaN half-bridge all connect to a 48 V DC bus, which has a 3300 microfarad bus capacitor and feeds an emulated AI rack load and a controllable cooling load. The grid carries the steady load, the battery slow changes below 5 Hz, the supercapacitor fast changes above 5 Hz, and the bus capacitor the first 2 ms of each step. Control chain: the measured bus voltage feeds a 100 Hz PI voltage loop, a 5 Hz low-pass split sends the slow part to the battery current loop (ramp limited to 200 A/s) and the fast part plus state-of-charge recovery to the supercapacitor current loop; both 1 kHz PI current loops set the converters' PWM duty.">
+        <svg class="dwg" viewBox="0 0 900 470" role="img" aria-label="Block diagram. Power path: a current-limited grid feed through a rectifier, a 24 V lead-acid battery through a GaN half-bridge converter, and a 0.6 F supercapacitor held at 28 V through a second GaN half-bridge all connect to a 48 V DC bus, which has a 3300 microfarad bus capacitor and feeds an emulated AI rack load and a controllable cooling load. The grid carries the steady load, the battery slow changes below 0.15 Hz, the supercapacitor fast changes above 0.15 Hz, and the bus capacitor the first 2 ms of each step. Control chain: the measured bus voltage feeds a 140 Hz PI voltage loop, a 0.15 Hz low-pass split sends the slow part to the battery current loop (ramp limited to 200 A/s) and the fast part plus state-of-charge recovery to the supercapacitor current loop; both 0.7 kHz PI current loops set the converters' PWM duty.">
           <defs>
             <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill="#1f4e79"/>
@@ -164,7 +164,7 @@ footer { padding: 10px 0 48px; color: var(--muted); font-size: 0.85rem; }
           <line class="w" x1="160" y1="175" x2="190" y2="175"/><line class="w" x1="330" y1="175" x2="360" y2="175"/>
           <!-- row 3: supercap -->
           <rect class="box" x="20" y="240" width="140" height="50" rx="3"/>
-          <text x="34" y="261">Supercap</text><text class="lbl" x="34" y="279">24 V</text>
+          <text x="34" y="261">Supercap</text><text class="lbl" x="34" y="279">0.6 F · 28 V</text>
           <rect class="box" x="190" y="240" width="140" height="50" rx="3"/>
           <text x="204" y="261">Converter</text><text class="lbl" x="204" y="279">GaN half-bridge</text>
           <line class="w" x1="160" y1="265" x2="190" y2="265"/><line class="w" x1="330" y1="265" x2="360" y2="265"/>
@@ -180,8 +180,8 @@ footer { padding: 10px 0 48px; color: var(--muted); font-size: 0.85rem; }
           <rect x="620" y="52" width="260" height="248" rx="3" fill="#f6f7f5" stroke="#d5dbe0"/>
           <text class="lbl" x="636" y="76" style="letter-spacing:.06em">WHO HANDLES WHAT</text>
           <text x="636" y="102">Grid feed</text><text class="lbl" x="636" y="118">steady share of the load</text>
-          <text x="636" y="144">Battery</text><text class="lbl" x="636" y="160">slow changes, below 5 Hz</text>
-          <text x="636" y="186">Supercap</text><text class="lbl" x="636" y="202">fast changes, above 5 Hz</text>
+          <text x="636" y="144">Battery</text><text class="lbl" x="636" y="160">slow changes, below 0.15 Hz</text>
+          <text x="636" y="186">Supercap</text><text class="lbl" x="636" y="202">fast changes, above 0.15 Hz</text>
           <text x="636" y="228">Bus capacitor</text><text class="lbl" x="636" y="244">first ~2 ms of each step</text>
           <text x="636" y="270">Grid dip</text><text class="lbl" x="636" y="286">battery + supercap ride through</text>
           <!-- signals between power and control -->
@@ -195,13 +195,13 @@ footer { padding: 10px 0 48px; color: var(--muted); font-size: 0.85rem; }
           <path class="sig" d="M360 330 V361 H120 V370" marker-end="url(#arw)"/>
           <text x="36" y="353">Controller</text><text class="lbl" x="120" y="353">TI C2000 · firmware in progress</text>
           <rect class="box" x="40" y="372" width="160" height="66" rx="3"/>
-          <text x="54" y="398">Voltage loop</text><text class="lbl" x="54" y="418">PI · 100 Hz</text>
+          <text x="54" y="398">Voltage loop</text><text class="lbl" x="54" y="418">PI · 140 Hz</text>
           <rect class="box" x="240" y="372" width="150" height="66" rx="3"/>
-          <text x="254" y="398">Split</text><text class="lbl" x="254" y="418">5 Hz low-pass</text>
+          <text x="254" y="398">Split</text><text class="lbl" x="254" y="418">0.15 Hz low-pass</text>
           <rect class="box" x="450" y="364" width="250" height="38" rx="3"/>
-          <text x="464" y="381">Battery current loop</text><text class="lbl" x="464" y="396">slow part · ramp ≤ 200 A/s · 1 kHz</text>
+          <text x="464" y="381">Battery current loop</text><text class="lbl" x="464" y="396">slow part · ramp ≤ 200 A/s · 0.7 kHz</text>
           <rect class="box" x="450" y="410" width="250" height="38" rx="3"/>
-          <text x="464" y="427">Supercap current loop</text><text class="lbl" x="464" y="442">fast part + SOC recovery · 1 kHz</text>
+          <text x="464" y="427">Supercap current loop</text><text class="lbl" x="464" y="442">fast part + SOC recovery · 0.7 kHz</text>
           <path class="sig" style="stroke-dasharray:none" d="M200 405 H238" marker-end="url(#arw)"/>
           <path class="sig" style="stroke-dasharray:none" d="M390 405 H420 V383 H448" marker-end="url(#arw)"/>
           <path class="sig" style="stroke-dasharray:none" d="M420 405 V429 H448" marker-end="url(#arw)"/>
@@ -224,17 +224,18 @@ footer { padding: 10px 0 48px; color: var(--muted); font-size: 0.85rem; }
         </ul>
       </div>
       <div>
-        <h3>Simulation result (Typhoon HIL)</h3>
+        <h3>Simulation result (Python model)</h3>
         <div class="stats">
-          <div class="stat"><b>±0.7%</b><span>bus deviation from 48 V under a 1.2 ↔ 2.4 A step load</span></div>
-          <div class="stat"><b>2.7 → 0.34 A</b><span>battery current swing (peak to peak), fast split vs slow split</span></div>
+          <div class="stat"><b>−1.8 / +2.1%</b><span>bus deviation from 48 V when the grid drops and the load jumps 0.36 → 2.4 A</span></div>
+          <div class="stat"><b>8.8 → 4.3 A</b><span>battery current swing (peak to peak), 500 Hz split vs 0.15 Hz split</span></div>
+          <div class="stat"><b>4,700 → 99 A/s</b><span>fastest battery current ramp, 500 Hz split vs 0.15 Hz split</span></div>
         </div>
       </div>
     </div>
 
     <figure>
-      <div class="frame"><img src="hess_sim.png" alt="Three stacked plots over 100 ms: a square-wave load current between 1.2 and 2.4 A, a bus voltage staying between 47.7 and 48.3 V, and inductor currents showing the battery current nearly flat with a 5 Hz split while the supercapacitor current follows the load steps." width="1440" height="1216"></div>
-      <figcaption>Exported from my Typhoon HIL captures. Moving the battery/supercapacitor split from 500 Hz to 5 Hz shifts the load steps onto the supercapacitor, so the battery sees a nearly flat current while the bus stays regulated.</figcaption>
+      <div class="frame"><img src="hess_sim.png" alt="Three stacked plots over 6.5 seconds: the grid current drops from 1.4 A to zero while the load jumps from 0.36 to 2.4 A for one second; the bus voltage stays between 47.1 and 49.0 V with brief spikes at the start and end of the event; and inductor currents showing the battery stepping almost instantly with a 500 Hz split, but rising gradually with a 0.15 Hz split while the supercapacitor takes the step." width="1440" height="1216"></div>
+      <figcaption>From my Python model of the Typhoon HIL setup, retuned for a 0.6 F supercapacitor bank held at 28 V. Worst case: the grid drops and the load jumps from 0.36 to 2.4 A at the same instant. With a 0.15 Hz split the supercapacitor takes the step and the battery eases in, so its peak-to-peak swing is cut in half (8.8 → 4.3 A) and its fastest ramp falls from about 4,700 to 99 A/s, while the bus stays within 47.1–49.0 V. The 500 Hz reference has the battery's 200 A/s ramp limit removed; with the limit in place, a 500 Hz split oscillates.</figcaption>
     </figure>
   </div>
 </section>
